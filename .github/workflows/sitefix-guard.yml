@@ -21,7 +21,7 @@ jobs:
         run: node build.mjs
 
       - name: Run SiteFix Guard
-        uses: harshavardhankotu/ai-marketing-organization@54f884fd74d92d7e99f3db3eb7b8590e35b2971c
+        uses: harshavardhankotu/sitefix-guard@v1
         with:
           build-dir: dist
           source-dir: src
