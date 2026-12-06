@@ -1,0 +1,31 @@
+name: SiteFix Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sitefix-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build static site
+        run: node build.mjs
+
+      - name: Run SiteFix Guard
+        uses: harshavardhankotu/ai-marketing-organization@54f884fd74d92d7e99f3db3eb7b8590e35b2971c
+        with:
+          build-dir: dist
+          source-dir: src
+          base-url: https://harshavardhankotu.github.io/sitefix-guard-demo
+          rebuild-cmd: node build.mjs
+          fail-on: critical
+          auto-pr: 'true'
